@@ -404,6 +404,38 @@ body.is-opened .letter {
   transform: none;
 }
 
+.scene--letter {
+  text-align: left;
+}
+
+.letter-body {
+  width: 100%;
+  max-width: 34rem;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity var(--t-slow) var(--ease-soft) 160ms,
+    transform var(--t-slow) var(--ease-soft) 160ms;
+}
+
+.scene.is-revealed .letter-body {
+  opacity: 1;
+  transform: none;
+}
+
+.letter-body p {
+  font-family: var(--serif);
+  font-size: clamp(1.02rem, 3vw, 1.18rem);
+  line-height: 1.85;
+  color: var(--ink);
+  margin-bottom: 1.15em;
+}
+
+.letter-body__last {
+  color: var(--gold);
+  font-style: italic;
+  margin-bottom: 0 !important;
+}
+
 .art-moon {
   width: 56px;
   height: 56px;
@@ -630,6 +662,7 @@ body.is-opened .letter {
   .letter { opacity: 1; transform: none; }
   .scene__art,
   .scene__text,
+  .letter-body,
   .climax__line .char,
   .climax__coda {
     opacity: 1 !important;
@@ -672,30 +705,20 @@ body.is-opened .letter {
       <p class="greeting__sub">Y esta noche hay una carta esperándote bajo las estrellas.</p>
     </header>
 
-    <section class="scene wrap" data-scene aria-label="Primera escena">
+    <section class="scene scene--letter wrap" data-scene aria-label="Carta para Meli">
       <span class="scene__streak" aria-hidden="true"></span>
       <div class="scene__art art-moon" aria-hidden="true"></div>
-      <p class="scene__text">Hola, Meli.<br>Persona bella:<br><br>Hoy es tu cumpleaños, y quiero celebrarte con el alma y con el corazón. Porque personas como tú no pasan desapercibidas; se sienten.</p>
-    </section>
-
-    <section class="scene wrap" data-scene aria-label="Segunda escena">
-      <span class="scene__streak" aria-hidden="true"></span>
-      <svg class="scene__art art-constellation" viewBox="0 0 110 64" aria-hidden="true">
-        <line x1="10" y1="48" x2="38" y2="20" />
-        <line x1="38" y1="20" x2="66" y2="34" />
-        <line x1="66" y1="34" x2="98" y2="12" />
-        <circle cx="10" cy="48" r="2.5" />
-        <circle cx="38" cy="20" r="3" />
-        <circle cx="66" cy="34" r="2.2" />
-        <circle cx="98" cy="12" r="2.8" />
-      </svg>
-      <p class="scene__text">Hay personas que llegan como las estrellas:<br>sin avisar… y de pronto lo iluminan todo.<br><br>Tú eres una de esas personas.<br><br>Feliz día, guapa.<br>Feliz cumpleaños, hermosa.</p>
-    </section>
-
-    <section class="scene wrap" data-scene aria-label="Tercera escena">
-      <span class="scene__streak" aria-hidden="true"></span>
-      <div class="scene__art art-orbit" aria-hidden="true"></div>
-      <p class="scene__text">Y aunque haya años difíciles, días grises o épocas en las que cueste más, eso no te quita ni un gramo de valor.<br><br>Sigues siendo tú, Meli, y con eso basta.</p>
+      <div class="letter-body">
+        <p>Ya es 30 de mayo, y es un día muy especial, ya que una personita muy hermosa está cumpliendo años, 28 años…</p>
+        <p>Una persona maravillosa… Tú, Meli, estás cumpliendo años.</p>
+        <p>Ya hace un año desde aquel mensaje que te escribí, y han pasado muchas cosas; cosas bonitas y cosas grises, cosas difíciles, momentos que quiebran y te rompen.</p>
+        <p>Hoy estás aquí. Gracias por seguir aquí, Meli, dando pasos, incluso cuando el camino se volvió pesado. Gracias por no rendirte en esos días donde parecía más fácil detenerse. Gracias por seguir construyéndote, por seguir aprendiendo, por seguir siendo tú.</p>
+        <p>Quizá este año no fue perfecto, quizá hubo lágrimas que nadie vio, silencios que dolieron y batallas que tuviste que librar por dentro. Pero también hubo momentos que te hicieron sonreír, personas que te abrazaron el alma y pequeñas victorias que merecen ser celebradas.</p>
+        <p>Hoy quiero que recuerdes algo: has llegado hasta aquí. Has sobrevivido a días que pensaste que no podrías atravesar, y aun así sigues avanzando. Eso habla de la fuerza tan hermosa que llevas dentro.</p>
+        <p>Deseo que tus 28 años lleguen con más paz que prisa, con más amor que dudas, con más sueños que miedos. Que encuentres motivos para sonreír incluso en los días comunes, que nunca te falten abrazos sinceros y que la vida te regale momentos que hagan que todo haya valido la pena.</p>
+        <p>Feliz cumpleaños, Meli. Gracias por existir, gracias por ser esa persona tan especial, tan valiente y tan hermosa. Espero que hoy te mires con la misma ternura con la que te miran quienes te quieren.</p>
+        <p class="letter-body__last">Y, sobre todo, espero que nunca olvides lo importante que eres.</p>
+      </div>
     </section>
 
     <section class="climax wrap" id="climax" aria-label="Frase destacada">
@@ -705,10 +728,10 @@ body.is-opened .letter {
 
     <footer class="closing wrap">
       <span class="scene__streak" aria-hidden="true"></span>
-      <p class="closing__note">Con cariño,<br>y un cielo entero de buenos deseos,</p>
+      <p class="closing__note">Con cariño, amor y respeto,</p>
       <div class="closing__rule" aria-hidden="true"></div>
       <p class="closing__love">Te Amo</p>
-      <p class="closing__sign">José L</p>
+      <p class="closing__sign">José</p>
     </footer>
   </main>
 
